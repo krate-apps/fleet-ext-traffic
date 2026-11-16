@@ -12,16 +12,57 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.traffic</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Traffic settings
+
+Track upload/download totals by day, month, and tracker.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Collect interval (minutes) (`intervalMin`) | number | yes | Allowed: 1,2,3,4,5,6,10,12,15,20,30,60 |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Collect now | Primary; Target: `global` |
+| Show day (hours) | Target: `global` |
+| Show month (days) | Target: `global` |
+| Show year (months) | Target: `global` |
+| Show per-tracker | Target: `global` |
+| Export JSON | Target: `global` |
+| Export CSV | Target: `global` |
+| Clear stats | Destructive; Target: `global` |
+
+### Additional UI
+
+The Configure UI also shows live stats (not stored as form fields):
+
+- **Series** — Day / 7 days / Month / Year buckets with upload and download totals.
+- **Per-tracker** — host-level up/down sampled during collect.
+- **Export** — JSON or CSV of collected stats (download from the UI).
+
+<!-- fleet-config:end -->
 
 ## Install
 
