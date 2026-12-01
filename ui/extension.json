@@ -1,53 +1,53 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.traffic",
   "pages": [
     {
       "id": "stats",
-      "title": "Traffic",
+      "title": "pages.stats.title",
       "route": "/ext/org.fleet.traffic/stats"
     }
   ],
   "actions": [
     {
       "id": "scan-now",
-      "label": "Collect now",
+      "label": "actions.scan-now.label",
       "target": "global",
       "primary": true
     },
     {
       "id": "show-day",
-      "label": "Show day (hours)",
+      "label": "actions.show-day.label",
       "target": "global"
     },
     {
       "id": "show-month",
-      "label": "Show month (days)",
+      "label": "actions.show-month.label",
       "target": "global"
     },
     {
       "id": "show-year",
-      "label": "Show year (months)",
+      "label": "actions.show-year.label",
       "target": "global"
     },
     {
       "id": "show-trackers",
-      "label": "Show per-tracker",
+      "label": "actions.show-trackers.label",
       "target": "global"
     },
     {
       "id": "export-json",
-      "label": "Export JSON",
+      "label": "actions.export-json.label",
       "target": "global"
     },
     {
       "id": "export-csv",
-      "label": "Export CSV",
+      "label": "actions.export-csv.label",
       "target": "global"
     },
     {
       "id": "clear-stats",
-      "label": "Clear stats",
+      "label": "actions.clear-stats.label",
       "target": "global",
       "danger": true
     }
@@ -55,32 +55,32 @@
   "panels": [
     {
       "id": "trafic-settings",
-      "title": "Traffic",
+      "title": "panels.trafic-settings.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "trafic-settings",
-      "title": "Traffic settings",
+      "title": "forms.trafic-settings.title",
       "loadMethod": "ext.traffic.getSettings",
       "submitMethod": "ext.traffic.saveSettings",
       "fields": [
         {
           "name": "enabled",
-          "label": "Enabled",
+          "label": "forms.trafic-settings.fields.enabled.label",
           "kind": "boolean",
-          "help": "Collect deltas on an interval. Per-tracker hosts use trackers.list sampling (capped lookups per scan)."
+          "help": "forms.trafic-settings.fields.enabled.help"
         },
         {
           "name": "intervalMin",
-          "label": "Collect interval (minutes)",
+          "label": "forms.trafic-settings.fields.intervalMin.label",
           "kind": "number",
           "required": true,
-          "help": "Allowed: 1,2,3,4,5,6,10,12,15,20,30,60"
+          "help": "forms.trafic-settings.fields.intervalMin.help"
         }
       ],
-      "description": "Track upload/download totals by day, month, and tracker."
+      "description": "forms.trafic-settings.description"
     }
   ]
 }
